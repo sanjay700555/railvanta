@@ -1,0 +1,75 @@
+.bookings-page {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.bookings-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+.bookings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-confirmed {
+  background: #e3f4e6;
+  color: #2e7d32;
+}
+
+.status-cancelled {
+  background: #fbe4e4;
+  color: #c62828;
+}
+
+.bookings-fare {
+  font-weight: 600;
+}
+
+.bookings-notice {
+  color: #2e7d32;
+  margin-bottom: 12px;
+}
+
+.cancel-btn {
+  padding: 8px 18px;
+  background: white;
+  color: #c62828;
+  border: 1px solid #c62828;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn:disabled {
+  color: #aaa;
+  border-color: #aaa;
+  cursor: not-allowed;
+}
+
+.pnr-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.pnr-form input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}

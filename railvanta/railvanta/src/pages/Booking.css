@@ -1,0 +1,98 @@
+.booking-page {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.booking-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+.passenger-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+
+.passenger-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+.passenger-row input,
+.passenger-row select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #1976d2;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 8px 0;
+}
+
+.link-btn:disabled {
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.booking-hint {
+  color: #666;
+  font-size: 14px;
+}
+
+.booking-total {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 16px 0;
+}
+
+.booking-btn {
+  padding: 12px 28px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.booking-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pnr-box {
+  font-size: 22px;
+  background: #e8f1fb;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+@media (max-width: 700px) {
+  .passenger-row {
+    grid-template-columns: 1fr;
+  }
+}
