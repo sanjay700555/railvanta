@@ -27,18 +27,18 @@ export const register = async (req, res) => {
       !email.trim() ||
       !password
     ) {
-      return res.status(400).json({ message: "Name, email aur password zaroori hain" });
+      return res.status(400).json({ message: "Name, email and password are required " });
     }
 
     if (password.length < 6) {
-      return res.status(400).json({ message: "Password kam se kam 6 characters ka hona chahiye" });
+      return res.status(400).json({ message: "Password must be atleast 6 characters" });
     }
 
     const normalizedEmail = email.trim().toLowerCase();
 
     const exists = await User.findOne({ email: normalizedEmail });
     if (exists) {
-      return res.status(409).json({ message: "Is email se account pehle se hai" });
+      return res.status(409).json({ message: "An account with this email already exists" });
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
@@ -70,7 +70,7 @@ export const login = async (req, res) => {
     // Email galat ho ya password, dono ka ek hi message (hacker ko hint nahi milta)
     const isMatch = user && (await bcrypt.compare(password, user.passwordHash));
     if (!isMatch) {
-      return res.status(401).json({ message: "Email ya password galat hai" });
+      return res.status(401).json({ message: "Invalid Email and password " });
     }
 
     res.json({ token: createToken(user), user: userResponse(user) });

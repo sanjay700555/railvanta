@@ -22,23 +22,23 @@ export const searchTrains = async (req, res) => {
     const { from, to, date } = req.query;
 
     if (!from || !to || !date) {
-      return res.status(400).json({ message: "from, to aur date teeno zaroori hain" });
+      return res.status(400).json({ message: "from, to and date are required" });
     }
 
     if (from.trim().toLowerCase() === to.trim().toLowerCase()) {
-      return res.status(400).json({ message: "Source aur destination same nahi ho sakte" });
+      return res.status(400).json({ message: "Source and destination cannot be the same" });
     }
 
     const journeyDate = new Date(date);
     if (isNaN(journeyDate.getTime())) {
-      return res.status(400).json({ message: "Date sahi format mein nahi hai (YYYY-MM-DD)" });
+      return res.status(400).json({ message: "Date must be in (YYYY-MM-DD)" });
     }
 
     const fromIds = await findStationIds(from);
     const toIds = await findStationIds(to);
 
     if (fromIds.length === 0 || toIds.length === 0) {
-      return res.json({ count: 0, trains: [], message: "Station nahi mila" });
+      return res.json({ count: 0, trains: [], message: "Station no Found" });
     }
 
     // Wo trains jinke route mein dono stations hain
